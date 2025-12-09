@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chitkara University - Attendance Portal</title>
+    <!-- Load Tailwind CSS for utility classes -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <style>
+        /* Compact CSS for the dashboard look and dotted progress bar */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #f3f4f6; }
+        .primary-blue { background-color: #1e3a8a; }
+        
+        .progress-dots-container { display: flex; align-items: center; flex-wrap: nowrap; }
+        .progress-dot { width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; flex-shrink: 0; }
+        
+        .dot-filled { background-color: #10b981; } /* Green-500 */
+        .dot-empty { background-color: #e5e7eb; } /* Gray-200 */
+        
+        /* Simple SVG icon styling (used for visual clarity) */
+        .icon { width: 20px; height: 20px; stroke-width: 2; }
+    </style>
+</head>
+<body class="flex min-h-screen">
+
+    <!-- 1. Sidebar Navigation -->
+    <aside class="w-64 primary-blue text-white p-4 hidden md:flex flex-col flex-shrink-0 rounded-r-xl">
+        <h1 class="text-xl font-bold mb-8 flex items-center">
+            <svg class="icon mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            <span class="truncate">Chitkara Portal</span>
+        </h1>
+        <nav>
+            <a href="#" class="flex items-center p-3 my-2 text-sm font-semibold bg-white text-blue-800 rounded-lg shadow-md">Dashboard</a>
+            <a href="#" class="flex items-center p-3 my-2 text-sm font-medium hover:bg-white hover:text-blue-800 rounded-lg">Calendar</a>
+        </nav>
+    </aside>
+
+    <!-- 2. Main Content Area -->
+    <main class="flex-grow p-4 md:p-8">
+
+        <!-- 3. Profile Card Section -->
+        <section class="bg-white p-6 rounded-xl shadow-lg mb-8 border-t-4 border-blue-600">
+            <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center">
+                <div class="flex items-start mb-6 lg:mb-0 w-full lg:w-3/4">
+                    <div class="relative flex-shrink-0 mr-6">
+                        <div class="bg-gray-100 p-4 rounded-full border-2 border-blue-500">
+                            <svg class="icon w-10 h-10 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                        </div>
+                        <span class="absolute bottom-0 right-0 h-4 w-4 bg-green-500 rounded-full border-2 border-white"></span>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-extrabold text-gray-900 mb-2">Rajesh Kumar</h3>
+                        <div class="grid grid-cols-2 gap-x-6 text-sm text-gray-600">
+                            <p class="truncate">Student ID: 2150991234</p>
+                            <p class="truncate">Program: B.Tech CSE</p>
+                            <p class="truncate col-span-2">Email: rajesh.kumar@chitkara.edu.in</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex-shrink-0 w-full lg:w-1/4 flex justify-end">
+                    <div class="text-center p-3 rounded-xl bg-orange-500 text-white shadow-xl"><p class="text-sm font-light">Semester</p><p class="text-4xl font-black mt-1">5th</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Stats Cards Section -->
+        <section class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+            <div class="bg-white p-4 rounded-xl shadow-md border-b-4 border-green-500 flex flex-col justify-center items-center">
+                <p class="text-xs text-gray-500 uppercase">Overall</p>
+                <span class="text-3xl md:text-4xl font-extrabold text-green-600">87.5%</span>
+            </div>
+            <div class="bg-white p-4 rounded-xl shadow-md flex items-center">
+                <div class="p-3 bg-blue-100 text-blue-600 rounded-full mr-4"><svg class="icon w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7L4 7m16 4L4 11"></path></svg></div>
+                <div><p class="text-2xl font-bold text-gray-800">240</p><p class="text-xs text-gray-500">Total</p></div>
+            </div>
+            <div class="bg-white p-4 rounded-xl shadow-md flex items-center">
+                <div class="p-3 bg-green-100 text-green-600 rounded-full mr-4"><svg class="icon w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg></div>
+                <div><p class="text-2xl font-bold text-gray-800">210</p><p class="text-xs text-gray-500">Present</p></div>
+            </div>
+            <div class="bg-white p-4 rounded-xl shadow-md flex items-center">
+                <div class="p-3 bg-red-100 text-red-600 rounded-full mr-4"><svg class="icon w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg></div>
+                <div><p class="text-2xl font-bold text-gray-800">30</p><p class="text-xs text-gray-500">Absent</p></div>
+            </div>
+        </section>
+
+        <!-- 5. Subject-wise Attendance Detail Section -->
+        <section>
+            <h4 class="text-xl font-semibold text-gray-700 border-l-4 border-blue-600 pl-3 mb-6 mt-8">Subject-wise Attendance</h4>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                
+                <!-- Card 1: Data Structures (92%) -->
+                <div class="bg-white p-5 rounded-xl shadow-md">
+                    <div class="flex justify-between items-start mb-2">
+                        <div><h5 class="text-lg font-bold text-gray-900">Data Structures</h5><p class="text-sm text-gray-500">CSE201</p></div>
+                        <div class="px-3 py-1 bg-green-100 text-green-600 text-sm font-bold rounded-lg">92%</div>
+                    </div>
+                    <div class="mb-3">
+                        <!-- Progress Dots (19 filled / 1 empty) -->
+                        <div class="progress-dots-container mt-3">
+                            <div class="progress-dot dot-filled"></div><div class="progress-dot dot-filled"></div><div class="progress-dot dot-filled"></div><div class="progress-dot dot-filled"></div><div class="progress-dot dot-filled"></div>
+                            <div class="progress-dot dot-filled"></div><div class="progress-dot dot-filled"></div><div class="progress-dot dot-filled"></div><div class="progress-dot dot-filled"></div><div class="progress-dot dot-filled"></div>
+                            <div class="progress-dot dot-filled"></div><div class="progress-dot dot-filled"></div><div class="progress-dot dot-filled"></div><div class="progress-dot dot-filled"></div><div class="progress-dot dot-filled"></div>
+                            <div class="progress-dot dot-filled"></div><div class="progress-dot dot-filled"></div><div class="progress-dot dot-filled"></div><div class="progress-dot dot-filled"></div>
+                            <div class="progress-dot dot-empty"></div>
+                        </div>
+                        <div class="flex justify-between text-xs font-medium text-gray-600 mt-2">
+                            <p>Present: <span class="text-green-600 font-semibold">41</span></p><p>Total: <span class="font-semibold">45</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Operating Systems (88%) -->
+                <div class="bg-white p-5 rounded-xl shadow-md">
+                    <div class="flex justify-between items-start mb-2">
+                        <div><h5 class="text-lg font-bold text-gray-900">Operating Systems</h5><p class="text-sm text-gray-500">CSE301</p></div>
+                        <div class="px-3 py-1 bg-green-100 text-green-600 text-sm font-bold rounded-lg">88%</div>
+                    </div>
+                    <div class="mb-3">
+                        <!-- Progress Dots (18 filled / 2 empty) -->
+                        <div class="progress-dots-container mt-3">
+                            <div class="progress-dot dot-filled"></div><div class="progress-dot dot-filled"></div><div class="progress-dot dot-filled"></div><div class="progress-dot dot-filled"></div><div class="progress-dot dot-filled"></div>
+                            <div class="progress-dot dot-filled"></div><div class="progress-dot dot-filled"></div><div class="progress-dot dot-filled"></div><div class="progress-dot dot-filled"></div><div class="progress-dot dot-filled"></div>
+                            <div class="progress-dot dot-filled"></div><div class="progress-dot dot-filled"></div><div class="progress-dot dot-filled"></div><div class="progress-dot dot-filled"></div><div class="progress-dot dot-filled"></div>
+                            <div class="progress-dot dot-filled"></div><div class="progress-dot dot-filled"></div><div class="progress-dot dot-filled"></div>
+                            <div class="progress-dot dot-empty"></div><div class="progress-dot dot-empty"></div>
+                        </div>
+                        <div class="flex justify-between text-xs font-medium text-gray-600 mt-2">
+                            <p>Present: <span class="text-green-600 font-semibold">37</span></p><p>Total: <span class="font-semibold">42</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3: Database Management (85%) -->
+                <div class="bg-white p-5 rounded-xl shadow-md">
+                    <div class="flex justify-between items-start mb-2">
+                        <div><h5 class="text-lg font-bold text-gray-900">Database Management</h5><p class="text-sm text-gray-500">CSE302</p></div>
+                        <div class="px-3 py-1 bg-green-100 text-green-600 text-sm font-bold rounded-lg">85%</div>
+                    </div>
+                    <div class="mb-3">
+                        <!-- Progress Dots (17 filled / 3 empty) -->
+                        <div class="progress-dots-container mt-3">
+                            <div class="progress-dot dot-filled"></div><div class="progress-dot dot-filled"></div><div class="progress-dot dot-filled"></div><div class="progress-dot dot-filled"></div><div class="progress-dot dot-filled"></div>
+                            <div class="progress-dot dot-filled"></div><div class="progress-dot dot-filled"></div><div class="progress-dot dot-filled"></div><div class="progress-dot dot-filled"></div><div class="progress-dot dot-filled"></div>
+                            <div class="progress-dot dot-filled"></div><div class="progress-dot dot-filled"></div><div class="progress-dot dot-filled"></div><div class="progress-dot dot-filled"></div><div class="progress-dot dot-filled"></div>
+                            <div class="progress-dot dot-filled"></div><div class="progress-dot dot-filled"></div>
+                            <div class="progress-dot dot-empty"></div><div class="progress-dot dot-empty"></div><div class="progress-dot dot-empty"></div>
+                        </div>
+                        <div class="flex justify-between text-xs font-medium text-gray-600 mt-2">
+                            <p>Present: <span class="text-green-600 font-semibold">34</span></p><p>Total: <span class="font-semibold">40</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Placeholder for remaining cards (removed for brevity) -->
+                <div class="md:col-span-2 text-center text-gray-500 p-4 border rounded-xl bg-gray-50">
+                    ... Remaining subject cards follow the same pattern ...
+                </div>
+            </div>
+        </section>
+
+    </main>
+</body>
+</html>
